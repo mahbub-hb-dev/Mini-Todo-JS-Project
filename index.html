@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Todo App </title>
+  <style>
+    *{
+      box-sizing: border-box;
+    }
+    body {
+      background-color: cornflowerblue;
+    }
+    .todo-container {
+      background-color: aliceblue;
+      width: 60%;
+      height: 70vh;
+      margin: 0 auto;
+      padding: 10px;
+    }
+    #todoHead {
+      display: flex;
+      justify-content: space-between;
+    }
+    #todoHead input {
+      padding: 6px;
+      width: 60%;
+      font-size: 1.2rem;
+    }
+    #todoHead button {
+      padding: 5px 30px;
+      font-size: 1.3rem;
+      display: inline-block;
+    }
+
+    #todoBody {
+      background-color: rgb(214, 228, 87);
+      width: 100%;
+      height: 80%;
+      border-radius: 8px;
+      padding: 8px;
+      overflow-y: auto;
+    }
+    #demo {
+      background-color: yellow;
+      font-size: 1.2rem;
+    }
+
+    .myStyle {
+      background-color: gray;
+      color: white;
+      padding: 3px;
+      border-radius: 5px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="todo-container">
+
+    <div id="todoBody"></div>
+    <hr>
+    <div id="todoHead">
+      <input type="text" name="" id="myInput">
+      <button id="btn"> Send </button>
+    </div>
+
+  </div>
+  
+<script>
+
+  document.getElementById('btn').addEventListener('click',()=>{
+
+    
+
+      let newElement = document.createElement('p');
+      let text = document.createTextNode('');
+      newElement.appendChild(text);
+      newElement.classList.add('myStyle')
+      let todoBody = document.getElementById('todoBody');
+      todoBody.appendChild(newElement);
+
+    
+
+    myInput =  document.getElementById('myInput').value;
+    newElement.innerHTML = myInput;
+
+    document.getElementById('myInput').value = "";
+
+  });
+</script>
+</body>
+</html>
